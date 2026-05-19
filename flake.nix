@@ -18,5 +18,14 @@
           ./hosts/lenuvo-t480/configuration.nix
         ];
       };
+
+      nixosConfigurations.precision-3551 = nixpkgs.lib.nixosSystem {
+        system = "x86_64-linux";
+        specialArgs = { inherit self; };
+        modules = [
+          self.modulesPath
+          ./hosts/precision-3551/configuration.nix
+        ];
+      };
     };
 }
